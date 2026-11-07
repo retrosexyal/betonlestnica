@@ -20,10 +20,10 @@ const image = (file: string, alt: string): WorkImage => ({
 export const priceExamples: PriceExample[] = [
   {
     id: "s-ploshchadkami", title: "Лестница с прямыми площадками", shortTitle: "С площадками",
-    amount: 5000, from: true,
+    amount: 3000, from: true,
     description: "Прямые марши и поворотные площадки. Спокойная геометрия с гладкой нижней поверхностью для подъёма между этажами.",
     workSlugs: ["p-obraznye-betonnye-lestnitsy", "g-obraznye-betonnye-lestnitsy"],
-    images: [image("5k_1", "Бетонная лестница с прямыми маршами и площадкой, стоимость от 5 000 BYN без отделки"), image("5k_2", "Вид сверху на поворотную площадку и бетонные ступени лестницы")],
+    images: [image("5k_1", "Бетонная лестница с прямыми маршами и площадкой"), image("5k_2", "Вид сверху на поворотную площадку и бетонные ступени лестницы")],
   },
   {
     id: "na-monokosoure", title: "Консольные ступени на монокосоуре", shortTitle: "На монокосоуре",

@@ -6,7 +6,7 @@ import { priceExamples, formatPrice } from "../pricing";
 import { getWork } from "../works";
 
 const title = "Стоимость бетонных лестниц в Беларуси";
-const description = "Бетонные лестницы под ключ от 5 000 BYN: материалы, доставка и работы включены. Восемь вариантов с фото, цены на монокосоур, обратные и радиусные ступени. Без отделки.";
+const description = "Бетонные лестницы под ключ от 3 000 BYN: материалы, доставка и работы включены. Восемь вариантов с фото, цены на монокосоур, обратные и радиусные ступени. Без отделки.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/stoimost-betonnyh-lestnic" },
   openGraph: { title, description, url: "/stoimost-betonnyh-lestnic", images: [{ url: priceExamples[0].images[0].src, alt: priceExamples[0].images[0].alt }] },

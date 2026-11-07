@@ -5,11 +5,11 @@ import { CookieConsentProvider } from "./cookie-consent";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Бетонные лестницы в Беларуси от 5 000 BYN | Версаль",
+    default: "Бетонные лестницы на заказ в Беларуси от 3 000 BYN | Версаль",
     template: "%s | Версаль",
   },
   description:
-    "Бетонные лестницы на заказ по всей Беларуси от 5 000 BYN без отделки. Материалы, доставка и работы включены. 16+ лет опыта, проектирование, отделка и ограждения.",
+    "Бетонные лестницы на заказ по всей Беларуси от 3 000 BYN без отделки. Материалы, доставка и работы включены. 16+ лет опыта, проектирование, отделка и ограждения.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {

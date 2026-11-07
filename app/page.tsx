@@ -247,7 +247,7 @@ export default function Home() {
           <div className="section-heading"><div><p className="eyebrow">ПЕРЕД ЗАКАЗОМ</p><h2>Разберёмся в деталях.</h2></div><p className="section-intro">От выбора проёма до стоимости монолита. Собрали информацию, с которой проще планировать лестницу.</p></div>
           <div className="service-link-grid">
             <Link className="service-link" href="/proektirovanie-betonnyh-lestnic"><h3>Проектирование <span aria-hidden="true">↗</span></h3><p>Форма, чистовые уровни, опирание и подготовка под отделку.</p></Link>
-            <Link className="service-link" href="/stoimost-betonnyh-lestnic"><h3>Стоимость лестницы <span aria-hidden="true">↗</span></h3><p>Восемь вариантов от 5 000 BYN с фотографиями и комплектацией.</p></Link>
+            <Link className="service-link" href="/stoimost-betonnyh-lestnic"><h3>Стоимость лестницы <span aria-hidden="true">↗</span></h3><p>Восемь вариантов от 3 000 BYN с фотографиями и комплектацией.</p></Link>
             <Link className="service-link" href="/works/lestnitsy-s-obratnymi-stupenyami"><h3>Обратные ступени <span aria-hidden="true">↗</span></h3><p>Зеркальный профиль монолитной лестницы и варианты исполнения.</p></Link>
             <Link className="service-link" href="/works/betonnye-lestnitsy-na-tetivakh"><h3>Лестницы на тетивах <span aria-hidden="true">↗</span></h3><p>Радиусные боковые балки и открытые бетонные ступени.</p></Link>
           </div>
