@@ -12,5 +12,5 @@ export function ArticleCards({ items = articles }: { items?: GuideArticle[] }) {
 }
 
 export function UsefulArticles() {
-  return <section className="section wrap" aria-labelledby="useful-heading"><div className="section-heading"><div><p className="eyebrow">ПОЛЕЗНОЕ ПЕРЕД СТРОИТЕЛЬСТВОМ</p><h2 id="useful-heading">Сначала продумать.<br />Потом строить.</h2></div><Link className="text-link" href="/poleznoe">Все статьи →</Link></div><ArticleCards /></section>;
+  return <section className="section wrap" aria-labelledby="useful-heading"><div className="section-heading"><div><p className="eyebrow">ПОЛЕЗНОЕ ПЕРЕД СТРОИТЕЛЬСТВОМ</p><h2 id="useful-heading">Сначала продумать.<br />Потом строить.</h2></div><Link className="text-link" href="/poleznoe">Все статьи →</Link></div><ArticleCards items={articles.slice(0, 6)} /></section>;
 }

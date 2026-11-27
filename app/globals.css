@@ -36,6 +36,9 @@
 .article-body h2 { font-size: clamp(1.65rem, 2.7vw, 2.4rem); line-height: 1.2; margin-bottom: 22px; }
 .article-body p, .article-body li { color: var(--muted); line-height: 1.85; }
 .article-body p + p { margin-top: 18px; }
+.article-illustration { margin: 24px 0 0; }
+.article-illustration img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.article-illustration figcaption { margin-top: 10px; color: var(--muted); font-size: .8125rem; }
 .article-body ul { padding-left: 22px; }
 .article-body li + li { margin-top: 10px; }
 .article-context-link { display: inline-block; margin-top: 24px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #8da64b; }

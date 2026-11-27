@@ -12,7 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/poleznoe`, changeFrequency: "monthly", priority: 0.6 },
     ...articles.map(article => ({
       url: `${site.url}/poleznoe/${article.slug}`,
-      images: [`${site.url}${article.image}`],
+      images: [
+        `${site.url}${article.image}`,
+        ...article.sections.flatMap(({ illustration }) =>
+          illustration ? [`${site.url}${illustration.src}`] : [],
+        ),
+      ],
     })),
     ...works.map((work) => ({
       url: `${site.url}/works/${work.slug}`,
