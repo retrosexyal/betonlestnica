@@ -186,7 +186,8 @@ export function WorkPhotoGallery({ images }: { images: WorkImage[] }) {
     </>
   );
 }
-export function LeadForm() {
+export function LeadForm({ purpose = "estimate" }: { purpose?: "estimate" | "visualization" } = {}) {
+  const visualization = purpose === "visualization";
   const [kind, setKind] = useState("Нужна помощь");
   const [finish, setFinish] = useState("Пока не знаю");
   const [busy, setBusy] = useState(false);
@@ -201,6 +202,10 @@ export function LeadForm() {
     const files = form
       .getAll("attachments")
       .filter((value): value is File => value instanceof File && value.size > 0);
+    if (visualization && files.length === 0) {
+      setError("Прикрепите фото места установки или план здания.");
+      return;
+    }
     if (
       !/^[+\d\s()\-]{7,25}$/.test(phone) ||
       phone.replace(/\D/g, "").length < 7
@@ -221,6 +226,7 @@ export function LeadForm() {
       return;
     }
     const data = {
+      purpose,
       name: String(form.get("name") || ""),
       phone,
       city: String(form.get("city") || ""),
@@ -269,8 +275,9 @@ export function LeadForm() {
         <span className="success-mark">✓</span>
         <h3>Спасибо за запрос!</h3>
         <p>
-          Ваши данные переданы специалисту. Мы свяжемся с вами, чтобы обсудить
-          лестницу.
+          {visualization
+            ? "Фото или план переданы специалисту. Мы свяжемся с вами, чтобы уточнить детали и договориться, куда отправить визуализацию."
+            : "Ваши данные переданы специалисту. Мы свяжемся с вами, чтобы обсудить лестницу."}
         </p>
         <button className="button dark" onClick={() => setSent(false)}>
           Новый запрос
@@ -283,7 +290,7 @@ export function LeadForm() {
       onSubmit={submit}
     >
       <div className="form-head">
-        <h3>Расскажите о лестнице</h3>
+        <h3>{visualization ? "Заявка на бесплатную визуализацию" : "Расскажите о лестнице"}</h3>
         <span>~ 1 минута</span>
       </div>
       <fieldset>
@@ -363,10 +370,11 @@ export function LeadForm() {
         />
       </label>
       <label className="field upload-field">
-        Фото или проект
+        {visualization ? "Фото места установки или план *" : "Фото или проект"}
         <input
           name="attachments"
           type="file"
+          required={visualization}
           accept=".jpg,.jpeg,.png,.webp,.pdf,.heif,.heic,image/jpeg,image/png,image/webp,application/pdf,image/heif,image/heic"
           multiple
           onChange={(event) => {
@@ -397,8 +405,9 @@ export function LeadForm() {
       <label className="consent">
         <input type="checkbox" name="consent" required />
         <span>
-          Разрешаю использовать указанные данные, чтобы связаться со мной по
-          поводу расчёта лестницы.
+          {visualization
+            ? "Разрешаю использовать указанные данные и вложения для подготовки визуализации и связи со мной."
+            : "Разрешаю использовать указанные данные, чтобы связаться со мной по поводу расчёта лестницы."}
         </span>
       </label>
       <p className="privacy-note">
@@ -406,7 +415,7 @@ export function LeadForm() {
         <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
       <button className="button lime submit" type="submit" disabled={busy}>
-        {busy ? "Отправляем…" : "Запросить расчёт"}
+        {busy ? "Отправляем…" : visualization ? "Запросить визуализацию" : "Запросить расчёт"}
         <span aria-hidden="true">↗</span>
       </button>
       {error && (

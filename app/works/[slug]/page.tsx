@@ -9,6 +9,7 @@ import { Footer } from "../../footer";
 import { workGuides } from "../../work-guides";
 import { pricesForWork, formatPrice } from "../../pricing";
 import { PriceNote, QuestionList, MobileContact } from "../../content-ui";
+import { articles } from "../../articles";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: `/works/${work.slug}`,
-      images: [{ url: work.cover, alt: work.images[0].alt }],
+      images: [{ url: work.cover, alt: work.images.find(image => image.src === work.cover)?.alt ?? work.title }],
     },
     twitter: { card: "summary_large_image", title, description },
   };
@@ -47,6 +48,8 @@ export default async function WorkPage({ params }: Props) {
   const nextWork = works[(index + 1) % works.length];
   const guide = workGuides[work.slug];
   const examples = pricesForWork(work.slug);
+  const relatedArticles = articles.filter(article => article.relatedWorks.includes(work.slug)).slice(0, 3);
+  const coverAlt = work.images.find(image => image.src === work.cover)?.alt ?? work.title;
   const breadcrumbs = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
@@ -101,7 +104,7 @@ export default async function WorkPage({ params }: Props) {
           <div className="work-hero-image">
             <Image
               src={work.cover}
-              alt={work.images[0].alt}
+              alt={coverAlt}
               fill
               priority
               sizes="(max-width: 850px) 100vw, 48vw"
@@ -126,6 +129,19 @@ export default async function WorkPage({ params }: Props) {
         </section>
 
         {guide && <section className="section wrap editorial-faq"><div><p className="eyebrow">ВОПРОСЫ О КОНСТРУКЦИИ</p><h2>Перед заказом.</h2></div><QuestionList items={guide.questions} /></section>}
+        {relatedArticles.length > 0 && (
+          <section className="section wrap">
+            <div className="section-heading"><h2>Что учесть при выборе лестницы</h2></div>
+            <div className="service-link-grid">
+              {relatedArticles.map(article => (
+                <Link key={article.slug} className="service-link" href={`/poleznoe/${article.slug}`}>
+                  <h3>{article.title}</h3>
+                  <p>{article.description}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
         <section className="work-cta">
           <div className="wrap work-cta-inner">
             <div>

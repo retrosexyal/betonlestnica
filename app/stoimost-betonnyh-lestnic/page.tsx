@@ -16,18 +16,17 @@ export default function PricesPage() {
   return <PageFrame title="Стоимость лестниц" path="/stoimost-betonnyh-lestnic">
     <section className="content-hero wrap">
       <p className="eyebrow">СТОИМОСТЬ / БЕТОН ПОД КЛЮЧ</p>
-      <h1>Бетонные лестницы.<br />Цены под ваш проект.</h1>
+      <h1>Цены на бетонные лестницы<br />в Беларуси</h1>
       <p className="content-lead">Сколько стоит бетонная лестница в Беларуси? Показываем восемь решений с фотографиями и ориентирами стоимости — от прямых площадок до сложных радиусных конструкций.</p>
       <div className="content-actions"><Link className="button dark" href="/#estimate">Рассчитать мою лестницу <span aria-hidden="true">↗</span></Link><a className="text-link" href="#examples">Смотреть цены ↓</a></div>
-      <div className="price-context"><span>01 / Белорусские рубли</span><span>02 / Бетонная конструкция</span><span>03 / Без отделки</span></div>
       <PriceNote />
     </section>
     <section id="examples" className="section price-catalog"><div className="wrap">
       <div className="section-heading"><div><p className="eyebrow">ВОСЕМЬ ВАРИАНТОВ</p><h2>Форма. Фото. Стоимость.</h2></div><p className="section-intro">Сравните конструкцию и нижний профиль марша. Нажмите на фотографию, чтобы рассмотреть детали.</p></div>
-      <div className="price-catalog-grid">{priceExamples.map((example, i) => <article className="price-example" id={example.id} key={example.id}>
-        <div className="price-example-top"><span>{String(i + 1).padStart(2, "0")}</span><span>{example.from ? "НАЧАЛЬНАЯ СТОИМОСТЬ" : "ЦЕНА ПРИМЕРА"}</span></div>
+      <div className="price-catalog-grid">{priceExamples.map((example) => <article className="price-example" id={example.id} key={example.id}>
         <div className="price-example-photos"><WorkPhotoGallery images={example.images} /></div>
         <div className="price-example-copy"><h3>{example.title}</h3><p className="price-amount">{formatPrice(example)}</p><p className="price-finish">Под ключ без отделки</p><p className="price-description">{example.description}</p>
+          {example.estimateScenario && <p className="price-description">{example.estimateScenario}</p>}
           <div className="price-example-links"><Link className="card-link" href="/#estimate">Рассчитать похожую <span aria-hidden="true">↗</span></Link><Link className="subtle-link" href={`/works/${example.workSlugs[0]}`}>{getWork(example.workSlugs[0])?.shortTitle} →</Link></div>
         </div>
       </article>)}</div>
@@ -47,6 +46,7 @@ export default function PricesPage() {
       ["Что входит в указанную цену?", "Материалы, доставка и все работы по бетонной конструкции под ключ. Отделка и ограждения в эти суммы не входят и рассчитываются отдельно."],
       ["Почему цены указаны «от»?", "Это начальная стоимость соответствующей конструкции. Размеры, конфигурация и условия на объекте могут отличаться от показанных примеров, поэтому окончательную смету согласуем для вашей лестницы."],
       ["Можно рассчитать лестницу по плану дома?", "Да. Пришлите план, размеры проёма, высоту между этажами и населённый пункт. Если чистовые уровни или отделка ещё не выбраны, укажите это в запросе."],
+      ["Выезжаете ли вы за пределы своего города?", "Работаем по всей Беларуси. Укажите населённый пункт в запросе, чтобы мы могли уточнить условия выезда и доставки на ваш объект."],
       ["Что нужно уточнить в смете?", "Состав работ и материалов, условия доставки и подачи бетона, подготовку объекта, а также отделку и ограждения. Согласуем комплектацию до начала работ."],
     ]} /></section>
     <ContactCTA />

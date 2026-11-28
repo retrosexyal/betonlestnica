@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/cookie-policy`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${site.url}/stoimost-betonnyh-lestnic`, changeFrequency: "monthly", priority: 0.9, images: priceExamples.flatMap((example) => example.images.map((image) => `${site.url}${image.src}`)) },
     { url: `${site.url}/proektirovanie-betonnyh-lestnic`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/vizualizatsiya-lestnitsy`, images: [`${site.url}/images/guides/radiusnyy-marsh-na-tetivakh.webp`] },
     { url: `${site.url}/poleznoe`, changeFrequency: "monthly", priority: 0.6 },
     ...articles.map(article => ({
       url: `${site.url}/poleznoe/${article.slug}`,

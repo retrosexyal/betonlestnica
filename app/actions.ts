@@ -1,6 +1,7 @@
 "use server";
 
 type LeadData = {
+  purpose?: "estimate" | "visualization";
   name: string;
   phone: string;
   city: string;
@@ -70,6 +71,8 @@ export async function sendLeadToTelegram(data: LeadData): Promise<LeadResult> {
     return { ok: false, error: "Проверьте параметры лестницы." };
   if (!Array.isArray(data.files) || data.files.length > maxFiles)
     return { ok: false, error: `Можно прикрепить не более ${maxFiles} файлов.` };
+  if (data.purpose === "visualization" && data.files.length === 0)
+    return { ok: false, error: "Прикрепите фото места установки или план здания." };
   let totalSize = 0;
   for (const file of data.files) {
     if (!(file instanceof File))
@@ -98,6 +101,7 @@ export async function sendLeadToTelegram(data: LeadData): Promise<LeadResult> {
     );
   const message = [
     "<b>Новая заявка с versal-lestnicy.by</b>",
+    ...(data.purpose === "visualization" ? ["<b>Услуга:</b> бесплатная визуализация лестницы"] : []),
     "",
     `<b>Конструкция:</b> ${escapeHtml(data.kind)}`,
     `<b>Отделка:</b> ${escapeHtml(data.finish)}`,

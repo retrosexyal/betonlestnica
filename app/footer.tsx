@@ -19,6 +19,7 @@ export function Footer() {
       <nav className="footer-services" aria-label="Услуги и цены">
         <Link href="/stoimost-betonnyh-lestnic">Стоимость</Link>
         <Link href="/proektirovanie-betonnyh-lestnic">Проектирование</Link>
+        <Link href="/vizualizatsiya-lestnitsy">Бесплатная визуализация</Link>
         <Link href="/#projects">Конструкции и фото</Link>
         <Link href="/poleznoe">Полезное</Link>
       </nav>

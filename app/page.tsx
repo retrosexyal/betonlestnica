@@ -111,7 +111,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a className="button lime" href="#estimate">
-                Обсудить стоимость <span aria-hidden="true">↗</span>
+                Рассчитать по плану или фото <span aria-hidden="true">↗</span>
               </a>
               <a className="text-link" href="#projects">
                 Посмотреть лестницы <span aria-hidden="true">↓</span>
@@ -340,14 +340,16 @@ export default function Home() {
               <span>ваша лестница?</span>
             </h2>
             <p>
-              Каждый дом разный. Поэтому стоимость бетонной лестницы
-              рассчитываем по размерам, конструкции и комплектации.
+              Укажите населённый пункт и приложите план или фото проёма.
+              Если размеры уже известны, добавьте их к заявке. По этим данным
+              обсудим форму лестницы и состав работ.
             </p>
             <ul className="cost-list">
               <li>Форма и высота лестницы</li>
               <li>Размеры проёма и условия монтажа</li>
               <li>Отделка и материал ограждений</li>
             </ul>
+            <Link className="text-link" href="/vizualizatsiya-lestnitsy">Получить бесплатную визуализацию →</Link>
           </div>
           <LeadForm />
         </section>
