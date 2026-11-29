@@ -84,8 +84,8 @@ export default async function WorkPage({ params }: Props) {
       <Header />
       <main id="main" className="work-page">
         <nav className="breadcrumbs wrap" aria-label="Хлебные крошки">
-          <Link href="/">Главная</Link><span aria-hidden="true">/</span>
-          <Link href="/#projects">Наши работы</Link><span aria-hidden="true">/</span>
+          <a href="/">Главная</a><span aria-hidden="true">/</span>
+          <a href="/#projects">Наши работы</a><span aria-hidden="true">/</span>
           <span aria-current="page">{work.shortTitle}</span>
         </nav>
 

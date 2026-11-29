@@ -3,6 +3,7 @@ import { site } from "./site";
 import { works } from "./works";
 import { priceExamples } from "./pricing";
 import { articles } from "./articles";
+import { cities, citiesPath } from "./cities";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/`, changeFrequency: "monthly", priority: 1 },
@@ -11,6 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/proektirovanie-betonnyh-lestnic`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/vizualizatsiya-lestnitsy`, images: [`${site.url}/images/guides/radiusnyy-marsh-na-tetivakh.webp`] },
     { url: `${site.url}/poleznoe`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${site.url}${citiesPath}` },
+    ...cities.map((city) => ({
+      url: `${site.url}${city.path}`,
+      images: [`${site.url}${city.image.src}`],
+    })),
     ...articles.map(article => ({
       url: `${site.url}/poleznoe/${article.slug}`,
       images: [

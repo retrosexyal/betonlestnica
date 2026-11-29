@@ -15,7 +15,7 @@ export function Breadcrumbs({ title, path }: { title: string; path: string }) {
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-    <nav className="breadcrumbs wrap" aria-label="Хлебные крошки"><Link href="/">Главная</Link><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
+    <nav className="breadcrumbs wrap" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
   </>;
 }
 

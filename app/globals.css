@@ -2207,3 +2207,13 @@ details > p {
     gap: 10px;
   }
 }
+
+.city-list {
+  list-style: none;
+  padding: 0;
+}
+
+.city-list .service-link {
+  display: block;
+  height: 100%;
+}
