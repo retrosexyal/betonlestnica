@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <article>
       <header className="wrap article-heading"><Link className="text-link" href="/poleznoe">← Все статьи</Link><p className="eyebrow">ВЕРСАЛЬ / СТРОИТЕЛЬСТВО ДОМА</p><h1>{article.title}</h1><p className="content-lead">{article.intro}</p></header>
-      <figure className="wrap article-cover"><div><Image src={article.image} alt={article.imageAlt} fill priority sizes="(max-width: 650px) 100vw, 90vw" /></div><figcaption>{article.imageAlt}. Фото из нашей подборки работ.</figcaption></figure>
+      <figure className="wrap article-cover"><div><Image src={article.image} alt={article.imageAlt} fill priority sizes="(max-width: 650px) 100vw, 90vw" /></div><figcaption>{article.imageAlt}.{article.coverKind !== "illustration" && " Фото из нашей подборки работ."}</figcaption></figure>
       <div className="wrap article-layout">
         <aside className="article-toc"><nav aria-label="Содержание статьи"><p className="eyebrow">В ЭТОЙ СТАТЬЕ</p><ol>{article.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol></nav></aside>
         <div className="article-body">

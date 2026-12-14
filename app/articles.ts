@@ -1,3 +1,4 @@
+import { interiorArticles } from "./interior-articles";
 import { projectArticles } from "./project-articles";
 
 export type GuideArticle = {
@@ -6,6 +7,7 @@ export type GuideArticle = {
   description: string;
   image: string;
   imageAlt: string;
+  coverKind?: "illustration";
   intro: string;
   sections: {
     id: string;
@@ -21,6 +23,7 @@ export type GuideArticle = {
 
 export const articles: GuideArticle[] = [
   ...projectArticles,
+  ...interiorArticles,
   {
     slug: "kak-delayut-p-obraznuyu-lestnitsu-s-ploshchadkoy",
     title: "Как делают П-образную бетонную лестницу с площадкой",
