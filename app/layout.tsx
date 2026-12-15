@@ -5,11 +5,11 @@ import { CookieConsentProvider } from "./cookie-consent";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Бетонные лестницы на заказ в Беларуси от 3 000 BYN | Версаль",
+    default: "Бетонные лестницы на заказ от 3 000 BYN в Беларуси | Версаль",
     template: "%s | Версаль",
   },
   description:
-    "Бетонные лестницы на заказ по всей Беларуси от 3 000 BYN без отделки. Материалы, доставка и работы включены. 16+ лет опыта, проектирование, отделка и ограждения.",
+    "Смотрите фото и цены 8 вариантов бетонных лестниц. От 3 000 BYN за монолит с материалами, доставкой и работой. Бесплатная визуализация по фото или плану.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {

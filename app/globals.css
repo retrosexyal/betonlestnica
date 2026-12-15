@@ -2217,3 +2217,18 @@ details > p {
   display: block;
   height: 100%;
 }
+
+.city-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 0 20px;
+  margin-top: 24px;
+}
+.city-nav a {
+  padding: 14px 0;
+  border-bottom: 1px solid currentColor;
+}
+.city-nav a:hover, .city-nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

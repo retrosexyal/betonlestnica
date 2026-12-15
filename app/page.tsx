@@ -1,3 +1,4 @@
+import { cities, citiesPath } from "./cities";
 import Image from "next/image";
 import Link from "next/link";
 import { PriceCards, PriceNote } from "./content-ui";
@@ -378,6 +379,21 @@ export default function Home() {
           </div>
         </section>
         <UsefulArticles />
+        <section className="wrap section" aria-labelledby="city-heading">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">ГЕОГРАФИЯ РАБОТ</p>
+              <h2 id="city-heading">Лестницы по всей Беларуси</h2>
+            </div>
+            <Link href={citiesPath} className="text-link">Все города и примеры конструкций →</Link>
+          </div>
+          <p className="section-intro">Выберите город, чтобы узнать, какие размеры и фото прислать для расчёта. Выезд за город согласуем по адресу объекта.</p>
+          <nav className="city-nav" aria-label="Выберите город строительства">
+            {[...cities].sort((a, b) => a.name.localeCompare(b.name, "ru")).map(city => (
+              <Link key={city.slug} href={city.path} prefetch={false}>{city.name}</Link>
+            ))}
+          </nav>
+        </section>
         <section id="contacts" className="contact-section">
           <div className="wrap">
             <p className="eyebrow">ОБСУДИМ ВАШ ПРОЕКТ</p>

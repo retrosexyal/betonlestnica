@@ -5,8 +5,8 @@ import { WorkPhotoGallery } from "../ui";
 import { priceExamples, formatPrice } from "../pricing";
 import { getWork } from "../works";
 
-const title = "Стоимость бетонных лестниц в Беларуси";
-const description = "Бетонные лестницы под ключ от 3 000 BYN: материалы, доставка и работы включены. Восемь вариантов с фото, цены на монокосоур, обратные и радиусные ступени. Без отделки.";
+const title = "Цены на бетонные лестницы от 3 000 BYN — 8 вариантов с фото";
+const description = "Сколько стоит монолитная лестница с площадкой, на монокосоуре или на тетивах? Сравните цены в BYN. Включены материалы, доставка и работы. Отделка отдельно.";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/stoimost-betonnyh-lestnic" },
   openGraph: { title, description, url: "/stoimost-betonnyh-lestnic", images: [{ url: priceExamples[0].images[0].src, alt: priceExamples[0].images[0].alt }] },
@@ -49,6 +49,23 @@ export default function PricesPage() {
       ["Выезжаете ли вы за пределы своего города?", "Работаем по всей Беларуси. Укажите населённый пункт в запросе, чтобы мы могли уточнить условия выезда и доставки на ваш объект."],
       ["Что нужно уточнить в смете?", "Состав работ и материалов, условия доставки и подачи бетона, подготовку объекта, а также отделку и ограждения. Согласуем комплектацию до начала работ."],
     ]} /></section>
+    <section className="section wrap">
+      <h2>Как уточнить стоимость для своего дома</h2>
+      <div className="service-link-grid">
+        <Link className="service-link" href="/vizualizatsiya-lestnitsy">
+          <h3>Бесплатная визуализация по плану или фото ↗</h3>
+          <p>Покажите проём с двух этажей, чтобы обсудить форму марша до расчёта.</p>
+        </Link>
+        <Link className="service-link" href="/poleznoe/kak-otdelyvayut-betonnuyu-lestnitsu-derevom">
+          <h3>Что входит в смету на отделку деревом ↗</h3>
+          <p>Проверьте, как учтены подготовка основания, ступени и ограждения.</p>
+        </Link>
+        <Link className="service-link" href="/goroda">
+          <h3>Подготовить размеры для расчёта ↗</h3>
+          <p>Выберите свой город и посмотрите пример с рекомендациями по обмеру.</p>
+        </Link>
+      </div>
+    </section>
     <ContactCTA />
   </PageFrame>;
 }
